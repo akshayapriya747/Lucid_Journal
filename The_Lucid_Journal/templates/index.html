@@ -20,7 +20,7 @@
     <article class="blog-card">
       <a class="cover-link" href="{{ url_for('blog_detail', blog_id=blog.id) }}">
         {% if blog.cover %}<img class="blog-cover" src="{{ url_for('static', filename='covers/' ~ blog.cover) }}" alt="{{ blog.title }}">
-        {% else %}<div class="cover-placeholder"><span>THE LUCID JOURNAL</span><b>{{ loop.index|string.zfill(2) }}</b></div>{% endif %}
+        {% else %}<div class="cover-placeholder"><span>THE LUCID JOURNAL</span><b>{{ "%02d"|format(loop.index) }}</b></div>{% endif %}
       </a>
       <div class="card-meta"><span>{{ blog.category or 'PERSONAL THOUGHTS' }}</span><span>{{ blog.created_at[:10] }}</span></div>
       <h3><a href="{{ url_for('blog_detail', blog_id=blog.id) }}">{{ blog.title }}</a></h3>
